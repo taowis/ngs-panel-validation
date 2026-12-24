@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | RR-01 |
-| Version | 1.1 (1.0 2026-10-28; 1.1 adds R18 after report 05) |
+| Version | 1.2 (1.0 2026-10-28; 1.1 adds R18 after report 05; 1.2 closes the R06 action and scores R06 again) |
 | Effective | 2026-10-28 |
 | Author | Kaitao Lai |
 | Pipeline version covered | v2 |
@@ -25,7 +25,7 @@ Each failure mode is scored as it stands now, with the controls in place, in the
 | R03 | Panel bases below 20x | Variant missed, reported as negative | Capture gaps, GC content, low yield | Every panel base below 20x listed; ClinVar pathogenic sites below 20x listed; another method needed before a negative result (SOP-01 7.3, 7.4) | Reports 01, 03 | 5 | 4 | 1 | 20 |
 | R04 | Hard filter removes true variants | Variant missed | Filter rule not suited to the data | Validation against GIAB truth with intervals (SOP-01 8); change control (SOP-01 9). The SOR rule that did this was removed in change 02 | NC-01; reports 01 to 03 | 5 | 2 | 3 | 30 |
 | R05 | Indel error at a long homopolymer | False or missed indel | PCR and sequencing slippage | Listed as a limit in reports 01 and 03; no flag on the calls | Report 01 (566 of 793 indel false positives); report 03 | 5 | 3 | 4 | 60 |
-| R06 | Reads from a pseudogene placed on the gene | False calls or missed variants in PMS2 | PMS2CL, segmental duplications | Accuracy measured in difficult regions and in PMS2 (report 03); not stated in SOP-01 as a reporting limit | Report 03 (PMS2 pair in HG002 and HG003) | 5 | 3 | 4 | 60 |
+| R06 | Reads from a pseudogene placed on the gene | False calls or missed variants in PMS2 | PMS2CL, segmental duplications | Accuracy measured in difficult regions and in PMS2 (report 03). PMS2 and segmental duplications are reporting limits in SOP-01 section 2: every PMS2 call is marked for a pseudogene-aware method and no negative result is given for PMS2 (SOP-01 7.5). Was 5 x 3 x 4 = 60 before SOP-01 v1.4 | Report 03 (PMS2 pair in HG002 and HG003) | 5 | 3 | 2 | 30 |
 | R07 | Variant type outside scope | CNV, exon deletion, structural or mosaic variant missed | The method cannot detect it | Scope stated in SOP-01 section 2 and the README | SOP-01 | 5 | 3 | 5 | 75 |
 | R08 | Wrong or corrupted reference or resource file | Systematic errors | Download fault, wrong version | md5, size and version per file in `data/MANIFEST.tsv`; `check_manifest.py` before a run (SOP-01 6.4) | `data/README.md` | 5 | 1 | 1 | 5 |
 | R09 | Software differs from the validated version | Calls change without notice | New machine, environment or image | Locked environment and image; test data run and `check_test_run.py` before first use (SOP-01 6.3); CI on every pull request | `tests/README.md`; CI and local Docker runs 28/28 | 4 | 2 | 1 | 8 |
@@ -45,6 +45,6 @@ Each failure mode is scored as it stands now, with the controls in place, in the
 |---|---|---|
 | R01 | For patient samples, compare an independent genotype (for example a SNP fingerprint taken at sample receipt) with the calls. Needs a laboratory; recorded as a requirement for any clinical use | open, outside this project |
 | R05 | Flag indels next to a homopolymer of 8 bp or more in the output, so they are checked before use (report 03, optional change) | open |
-| R06 | Write the PMS2 and segmental duplication limits into SOP-01 section 2 as reporting limits, and require another method (for example long-range PCR) for PMS2 | open |
+| R06 | Write the PMS2 and segmental duplication limits into SOP-01 section 2 as reporting limits, and require another method (for example long-range PCR) for PMS2 | closed 2026-12-25: SOP-01 v1.4, sections 2 and 7.5. Detection scored 2, not 1, because the check is manual and the confirming method itself needs a laboratory |
 | R07 | None possible in this pipeline. In a laboratory, every report states the variant types the test does not detect | accepted |
 | R16 | Validate HGVS descriptions against a reference set before the pipeline produces them for reports | open, planned |

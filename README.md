@@ -164,7 +164,7 @@ For a pipeline change: write the plan, choose between candidates with `scripts/0
 
 ## Status
 
-Reports 01 (initial validation), 02 (SNV filter change) and 03 (HG002 to HG005 from a second laboratory and capture kit) are complete, report 04 sets run QC ranges, report 05 verifies an update to an outside caller under SOP-02, and SOP-01 is at version 1.3. Report 03 ends with three possible changes (judging exome-wide accuracy outside difficult regions, handling PMS2, flagging homopolymer indels), none made yet.
+Reports 01 (initial validation), 02 (SNV filter change) and 03 (HG002 to HG005 from a second laboratory and capture kit) are complete, report 04 sets run QC ranges, report 05 verifies an update to an outside caller under SOP-02, and SOP-01 is at version 1.4. Report 03 ends with three possible changes (judging exome-wide accuracy outside difficult regions, handling PMS2, flagging homopolymer indels). PMS2 is now handled as a reporting limit in SOP-01 sections 2 and 7.5 (risk R06); the other two have not been made.
 
 ## References
 
