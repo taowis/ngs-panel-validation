@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Document | SOP-01 |
-| Version | 1.3 (1.0 2026-10-24; 1.1 adds the run QC ranges to section 7; 1.2 adds the container profiles and the test data run, sections 5 and 6; 1.3 adds the nonconformity log and the risk register, sections 9 to 11) |
-| Effective | 2026-10-28 |
+| Version | 1.3 (1.0 2026-10-24; 1.1 adds the run QC ranges to section 7; 1.2 adds the container profiles and the test data run, sections 5 and 6; 1.3 adds the nonconformity log and the risk register, sections 9 to 11; 1.4 adds the PMS2 and segmental duplication reporting limits, sections 2 and 7, from risk R06) |
+| Effective | 2026-12-25 |
 | Author | Kaitao Lai |
 | Pipeline version covered | v2 (SNP filter without the SOR rule, report 02) |
 | Next review | on any pipeline change, or 12 months |
@@ -20,6 +20,11 @@ To describe how the germline small-variant pipeline in this repository is run, h
 Germline SNVs and small indels (up to about 50 bp) from Illumina short-read exome or panel data, GRCh37 (hs37d5), reported over the 31-gene hereditary cancer panel in `data/panels/` (PanelApp Australia green genes, coding sequence with 20 bp padding).
 
 Out of scope: copy number variants and exon-level deletions, structural variants, mosaic or low allele fraction variants, somatic testing, variants outside the panel targets, variant classification and clinical reporting.
+
+Reporting limits within the scope:
+
+- PMS2. Its pseudogene PMS2CL is so similar that short reads are often placed on the wrong copy. In report 03, 13 to 14% of PMS2 reads had mapping quality below 20, only 0.77 to 0.79 of its coding sequence reached 20x, and the only false panel SNV calls were an adjacent pair in PMS2 with the pattern of pseudogene reads. No call in PMS2 is used, and no negative result is given for PMS2, until a pseudogene-aware method has been applied (for example long-range PCR that amplifies PMS2 and not PMS2CL, followed by sequencing). That method needs a laboratory and is not part of this project.
+- Segmental duplications. Inside GIAB's segmental duplication regions exome-wide SNV sensitivity was 0.743 to 0.760 (report 03, analysis 6), against 0.996 to 0.998 outside the difficult regions. A call in such a region, or a negative result that depends on one, needs confirmation by another method.
 
 ## 3. Responsibilities
 
@@ -70,6 +75,7 @@ For every sample:
 2. Run QC metrics: `python scripts/11_run_qc.py --genomes <genome> --out <outdir>/run_qc.tsv` gives reads, % mapped, % properly paired, duplicate rate, mean depth over the capture, PASS SNV and indel counts in the capture, Ti/Tv, het/hom ratio and the share of SNVs and indels in dbSNP, and checks each against the ranges for that assay in `config/run_qc.yaml` (set in report 04). Any metric in the `out_of_range` column stops the procedure for that sample. Look for the cause before going on: a failed or low-yield library (reads, depth, duplicates), the wrong reference or a poor-quality run (mapping, pairing), the wrong capture BED or filter version (variant counts, Ti/Tv), contamination or a sample mix (het/hom ratio, which also needs the identity check repeated). Record the metric, the cause and the decision as a deviation (section 10). Results from the sample are used only if the cause is found and shown not to affect the calls; otherwise the sample is rerun or resequenced. An assay with no ranges yet needs them set from its validation runs first.
 3. Coverage: `scripts/02_report.py` writes `coverage_by_gene.tsv` and `low_coverage_regions.tsv`. Every panel base below 20x is listed. On a patient sample these bases would need another method (for example Sanger sequencing) before a negative result could be reported for them.
 4. Known pathogenic sites below 20x: `scripts/07_clinvar_sites.py` lists ClinVar pathogenic and likely pathogenic positions in the panel that are not covered.
+5. PMS2: list every call in PMS2 and mark it as needing confirmation by a pseudogene-aware method; state that PMS2 has not been assessed for a negative result (section 2).
 
 ## 8. Validation
 
