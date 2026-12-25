@@ -140,6 +140,8 @@ docs/iso15189-mapping.md  ISO 15189 clauses against this project
 docs/risk-register.md     failure modes of the pipeline, controls and open actions
 docs/nonconformities.md   faults found, their causes and corrective actions
 docs/reports/ validation and verification reports
+docs/runbook/ every command, in order, to reproduce the reports
+docs/analysis_log/ findings and decisions at each step
 tests/       small test data, expected results, checks run by CI
 containers/  linux-64 lock for the Dockerfile
 ```
@@ -161,6 +163,8 @@ With Docker or Apptainer in place of conda, use `-profile docker` or `-profile a
 For a pipeline change: write the plan, choose between candidates with `scripts/04_split_eval.py --set dev`, rerun the pipeline with `--outdir results_v2`, then `04_split_eval.py --set test --dirs results results_v2` and `scripts/05_change_control.py`. Run the Python scripts inside the conda env.
 
 `config/samplesheet.csv` lists the lanes; `nextflow.config` holds paths and resource limits.
+
+Every command of every report, in order from the downloads to the tables in `docs/reports/`, is in [`docs/runbook/`](docs/runbook/README.md); what was found and decided at each step is in [`docs/analysis_log/`](docs/analysis_log/README.md).
 
 ## Status
 
